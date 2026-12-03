@@ -1,4 +1,4 @@
-# Virtual environnement
+# Virtual environement
 venv/
 .venv/
 env/
@@ -14,7 +14,5 @@ __pycache__/
 *.pem
 
 # IDE & OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+.vscode / .idea/
+.DS_Store / Thumbs.db
