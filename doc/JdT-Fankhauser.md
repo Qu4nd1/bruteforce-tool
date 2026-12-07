@@ -2,12 +2,18 @@
 
 **Dépôt :** `Qu4nd1/bruteforce-tool`
 
-| Date | Tâche réalisée | Détails |
-|------|-----------------|---------|
-| 03.12.2026 | Initialisation du dépôt | Création du commit initial (`Initial commit`) : ajout de la licence et de l'ébauche du README. |
-| 03.12.2026 | Configuration du dépôt | Ajout du `.gitignore`, puis affinage de celui-ci (suppression de règles superflues). |
-| 03.12.2026 | Documentation | Rédaction d'une première version du README, déplacée dans `doc/README.md`, puis repositionnée à la racine (`README.md`). |
-| 03.12.2026 | Structure du projet | Mise en place de l'arborescence du projet : `main.py`, `cli/`, `core/`, `protocoles/` (avec `http.py`), `wordlist/`. |
-| 03.12.2026 | Module wordlist | Création de `wordlist/reader.py` : première version d'un lecteur de mots de passe (génération ligne par ligne depuis un fichier). |
-| 05.12.2026 | Module wordlist (suite) | Amélioration de `wordlist/reader.py` : nettoyage des lignes lues (`strip`), filtrage des lignes vides, ajout d'un bloc de test (`__main__`) affichant les 10 premiers mots de passe du dictionnaire `rockyou.txt`. |
-
+| Date       | Tâche réalisée            | Détails                                                                                                                                                                                                                                                                           |
+| ---------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 03.12.2026 | Initialisation du dépôt   | Création du commit initial (`Initial commit`) : ajout de la licence et de l'ébauche du README.                                                                                                                                                                                    |
+| 03.12.2026 | Configuration du dépôt    | Ajout du `.gitignore`, puis affinage de celui-ci (suppression de règles superflues).                                                                                                                                                                                              |
+| 03.12.2026 | Documentation             | Rédaction d'une première version du README, déplacée dans `doc/README.md`, puis repositionnée à la racine (`README.md`).                                                                                                                                                          |
+| 03.12.2026 | Structure du projet       | Mise en place de l'arborescence du projet : `main.py`, `cli/`, `core/`, `protocoles/` (avec `http.py`), `wordlist/`.                                                                                                                                                              |
+| 03.12.2026 | Module wordlist           | Création de `wordlist/reader.py` : première version d'un lecteur de mots de passe (génération ligne par ligne depuis un fichier).                                                                                                                                                 |
+| 05.12.2026 | Module wordlist (suite)   | Amélioration de `wordlist/reader.py` : nettoyage des lignes lues (`strip`), filtrage des lignes vides, ajout d'un bloc de test (`__main__`) affichant les 10 premiers mots de passe du dictionnaire `rockyou.txt`.                                                                |
+| 07.12.2026 | Cible Docker (Basic Auth) | Création de la cible HTTP de test dans `docker/` : fichier `.htpasswd` (hash `apr1` généré avec openssl), config nginx `default.conf` (HTTP Basic Auth), `Dockerfile` (base `nginx:alpine`). Identifiants de la cible `admin` / `password`, présence vérifiée dans `rockyou.txt`. |
+| 07.12.2026 | Build & test de la cible  | Construction de l'image (`docker build`) et lancement du conteneur (`docker run`, mapping de port `8080→80`). Test navigateur concluant : `401` sans identifiants, `200` avec `admin` / `password`.                                                                               |
+| 07.12.2026 | Environnement Python | Création d'un environnement virtuel (`venv`), installation de la librairie `requests` et génération du `requirements.txt`. |
+| 07.12.2026 | Module http (attaque) | Création de `protocoles/http.py` : fonction `attempt_connection` qui teste un couple login/mot de passe via Basic Auth (`requests`, paramètre `auth`) et renvoie un booléen selon le code de statut (`200`/`401`). Test concluant contre la cible Docker. |
+| 07.12.2026 | Débogage imports | Résolution d'un conflit de noms (`http.py` masquait le module standard `http`) via lancement en module (`python -m protocoles.http`), et correction du schéma d'URL manquant (`http://`). |
+| 07.12.2026 | Module core (moteur) | Création de `core/engine.py` : fonction `find_password` qui orchestre les briques `wordlist` et `http`. Elle itère sur les mots de passe du dictionnaire, teste chaque couple login/mot de passe via `attempt_connection`, et renvoie le premier qui réussit (arrêt anticipé), ou `None` si la liste est épuisée. |
+| 07.12.2026 | Test bruteforce complet | Test de bout en bout contre la cible Docker avec `rockyou.txt` : l'outil retrouve correctement le mot de passe `password`. Chaîne complète `wordlist → core → http` validée. |
