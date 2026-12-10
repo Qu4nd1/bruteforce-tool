@@ -17,5 +17,5 @@ if args.port is None:
 url = (f"{args.protocol}://{args.target}:{args.port}")
 path = (f"wordlist/dictionnaries/{args.wordlist}")
 print(url, args.login, path)
-password = find_password(url, args.login, path)
+password = find_password(args.target, args.port, args.login, path, args.protocol)
 print (password)
