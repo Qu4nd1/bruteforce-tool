@@ -14,8 +14,8 @@ if args.port is None:
 # appel de la fonction de tentative de mot de passe 
 # (password == None) -> mot de passe pas trouvé
 
-url = (f"{args.protocol}://{args.target}:{args.port}")
+url = (f"{args.protocol}://{args.host}:{args.port}")
 path = (f"wordlist/dictionnaries/{args.wordlist}")
 print(url, args.login, path)
-password = find_password(args.target, args.port, args.login, path, args.protocol)
-print (password)
+password = find_password(args.host, args.port, args.login, path, args.protocol)
+print (f"The password was found, it is : '{password}'")

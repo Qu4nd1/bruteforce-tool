@@ -5,7 +5,7 @@ import argparse
 def parser():
     parser = argparse.ArgumentParser(description="Brute-force authentication tool for HTTP, SSH and FTP targets — authorized pentesting only.")
     
-    parser.add_argument("-t", "--target", required=True, type=str, help="service host to attack")
+    parser.add_argument("--host", required=True, type=str, help="service host to attack")
 
     parser.add_argument("-l", "--login", required=True, type=str, help="username, ex: admin")
 
@@ -17,7 +17,7 @@ def parser():
 
     args = parser.parse_args()
 
-    print(f"Target : {args.target}, Login : {args.login}, Wordlist : {args.wordlist}, Protocol : {args.protocol}, Port : {args.port}")
+    print(f"Target : {args.host}, Login : {args.login}, Wordlist : {args.wordlist}, Protocol : {args.protocol}, Port : {args.port}")
 
     return args
 

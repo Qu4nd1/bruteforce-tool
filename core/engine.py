@@ -7,7 +7,9 @@ from protocoles import ftp
 dispatch = {"http": http.attempt_connection} # Ajouter les autres protocoles dès que prêt
 
 def find_password(host, port, username, path, protocol):
-    for password in read_passwords(path):
+    for index, password in enumerate(read_passwords(path), start=1):
+        if index % 1000 == 0:
+            print(f"{index}th attempt done")
         if dispatch[protocol](host, port,  username, password):
             return password
     return None
