@@ -11,13 +11,13 @@ def parser():
 
     parser.add_argument("-w", "--wordlist", required=True, type=str, help="path of the password dictionnary")
 
-    parser.add_argument("-P", "--protocol", type=str, default="http", choices=["http", "ssh", "ftp"], help="service (http, ssh or ftp)")
+    parser.add_argument("-P", "--protocol", type=str, default="http", choices=["http", "http_form", "ssh", "ftp"], help="service (http, ssh or ftp)")
 
     parser.add_argument("-p", "--port", type=int, help="service port")
 
     args = parser.parse_args()
 
-    print(f"Target : {args.host}, Login : {args.login}, Wordlist : {args.wordlist}, Protocol : {args.protocol}, Port : {args.port}")
+    # print(f"Target : {args.host}, Login : {args.login}, Wordlist : {args.wordlist}, Protocol : {args.protocol}, Port : {args.port}")
 
     return args
 
