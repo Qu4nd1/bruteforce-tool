@@ -11,10 +11,21 @@ if args.port is None:
         args.port = 21
     else :
         args.port = 22
-# appel de la fonction de tentative de mot de passe 
-# (password == None) -> mot de passe pas trouvé
-url = (f"{args.protocol}://{args.host}:{args.port}")
 path = (f"wordlist/dictionnaries/{args.wordlist}")
-# print(url, args.login, path)
-password = find_password(args.host, args.port, args.login, path, args.protocol)
-print (f"The password was found, it is : '{password}'")
+try:
+    # appel de la fonction de tentative de mot de passe 
+    password = find_password(args.host, args.port, args.login, path, args.protocol)
+    if (password is not None):
+        print (f"The password was found, it is : '{password}'")  
+    # (password == None) -> mot de passe pas trouvé
+    else:
+        print (f"The {args.wordlist} doesn't contain the correct password !")
+# fichier de mot de passe non-trouvé
+except FileNotFoundError:
+    print(f"The file named : {args.wordlist} was not found at the file path : {path} !")
+# hôte injoignable, connexion refusée, etc ...
+except OSError:
+    print("Target is unreachable: please check that the host, port, and container are running!")
+# interruption du programme par un CTRL + C de l'utilisateur
+except KeyboardInterrupt:
+    print("\nProgram was stopped by the user !")

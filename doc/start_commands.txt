@@ -1,0 +1,12 @@
+Http basic
+    docker run -d -p 8080:80 <ton-image-http-basic>
+    python main.py --host 127.0.0.1 -l admin -w rockyou.txt -P http -p 8080
+Http form
+    docker run -d -p 8081:5000 http-form
+    python main.py --host 127.0.0.1 -l admin -w rockyou.txt -P http_form -p 8081
+Ssh
+    docker run -d -p 2222:22 ssh-target
+    python main.py --host 127.0.0.1 -l admin -w rockyou.txt -P ssh -p 2222
+Ftp
+    docker run -d -p 2121:21 ftp-target
+    python main.py --host 127.0.0.1 -l admin -w rockyou.txt -P ftp -p 2121
