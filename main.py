@@ -2,6 +2,13 @@ from cli.parser import parser
 from core.engine import find_password
 from pathlib import Path
 
+# legal mentions
+print("\n\n======================================================================================")
+print("This tool is intended for authorized security testing and educational purposes only.\n" \
+"Only use it against systems you own or have explicit written permission to test.\n" \
+"Unauthorized access to computer systems is illegal and is your sole responsibility.")
+print("======================================================================================\n\n")
+
 # appel du parser d'argument
 args = parser()
 # check du protocole utilisé pour l'assignation du port
