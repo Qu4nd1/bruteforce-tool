@@ -1,0 +1,5 @@
+# Normalise les fins de ligne : LF dans le dépôt, adaptées à l'OS au checkout
+* text=auto
+
+# Force les fichiers de config en LF (vsftpd/sshd refusent les CRLF Windows)
+*.conf text eol=lf
