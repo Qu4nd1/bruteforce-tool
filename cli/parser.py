@@ -9,7 +9,7 @@ def parser():
 
     parser.add_argument("-l", "--login", required=True, type=str, help="username, ex: admin")
 
-    parser.add_argument("-w", "--wordlist", required=True, type=str, help="path of the password dictionnary")
+    parser.add_argument("-w", "--wordlist", required=True, type=str, help="path to the password wordlist file (relative or absolute)")
 
     parser.add_argument("-P", "--protocol", type=str, default="http", choices=["http", "http_form", "ssh", "ftp"], help="service (http, ssh or ftp)")
 

@@ -1,5 +1,6 @@
 from cli.parser import parser 
 from core.engine import find_password
+from pathlib import Path
 
 # appel du parser d'argument
 args = parser()
@@ -11,7 +12,7 @@ if args.port is None:
         args.port = 21
     else :
         args.port = 22
-path = (f"wordlist/dictionnaries/{args.wordlist}")
+path = args.wordlist
 try:
     # appel de la fonction de tentative de mot de passe 
     password = find_password(args.host, args.port, args.login, path, args.protocol)
@@ -22,7 +23,7 @@ try:
         print (f"The {args.wordlist} doesn't contain the correct password !")
 # fichier de mot de passe non-trouvé
 except FileNotFoundError:
-    print(f"The file named : {args.wordlist} was not found at the file path : {path} !")
+    print(f"The file named : {Path(path).name} was not found at the file path : {path} !")
 # hôte injoignable, connexion refusée, etc ...
 except OSError:
     print("Target is unreachable: please check that the host, port, and container are running!")
