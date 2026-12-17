@@ -1,10 +1,12 @@
 from flask import Flask, request          # Flask = le serveur ; request = la requete recue
+import os
+
  
 app = Flask(__name__)                      # cree l'application web
  
-# Compte de test connu (password est dans rockyou -> ton attaque pourra le retrouver)
-USERNAME = "admin"
-PASSWORD = "password"
+# valeur réécrite par build-all.sh
+USERNAME = os.environ.get("TEST_USER", "admin")
+PASSWORD = os.environ.get("TEST_PASSWORD", "password")
  
 # Page HTML du formulaire : methode POST, deux champs username/password, un bouton submit.
 LOGIN_FORM = """
