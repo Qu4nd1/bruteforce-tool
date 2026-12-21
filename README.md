@@ -10,7 +10,7 @@ This tool is intended for authorized security testing and educational purposes o
 
 - 4 modes d'attaque : HTTP Basic Auth (`http`), HTTP formulaire (`http_form`), SSH (`ssh`), FTP (`ftp`)
 - Architecture modulaire : un moteur générique (`core/`) dispatche vers le bon module de protocole (`protocoles/`)
-- Affichage de la progression pendant le parcours du dictionnaire
+- Barre de progression ASCII avec pourcentage pendant le parcours du dictionnaire
 - Gestion propre des erreurs (cible injoignable, dictionnaire manquant, interruption Ctrl+C)
 - Cibles de test Docker fournies pour s'exercer en local, sans rien casser
 
@@ -31,6 +31,19 @@ pip install -r requirements.txt
 ## Cibles de test (Docker)
 
 Chaque cible embarque un compte volontairement faible : **admin / password**.
+
+### Build de toutes les cibles en une commande
+
+Les identifiants de test sont centralisés dans `docker/credentials.env` (`TEST_USER` / `TEST_PASSWORD`) et injectés au build. Pour construire les 4 cibles d'un coup :
+
+```
+chmod +x docker/build-all.sh
+./docker/build-all.sh
+```
+
+Pour changer l'identifiant de test partout : modifier `docker/credentials.env`, puis relancer le script.
+
+### Build et lancement cible par cible
 
 | Cible       | Build                                                  | Run                                          | Port | Compte           |
 |-------------|--------------------------------------------------------|----------------------------------------------|------|------------------|
@@ -73,7 +86,7 @@ python main.py --host 127.0.0.1 -l admin -w wordlist/dictionnaries/rockyou.txt -
 
 ## Dictionnaires
 
-L'argument `-w` accepte **n'importe quel chemin** de fichier de mots de passe. Pour s'entraîner, on peut utiliser **rockyou.txt** :
+L'argument `-w` accepte **n'importe quel chemin** de fichier de mots de passe. Les dictionnaires sont lus en `latin-1` pour tolérer tous les octets des vrais mots de passe leakés. Pour s'entraîner, on peut utiliser **rockyou.txt** :
 
 - via [SecLists](https://github.com/danielmiessler/SecLists) (`Passwords/Leaked-Databases/rockyou.txt.tar.gz`)
 - ou, sur Kali Linux : `/usr/share/wordlists/rockyou.txt`
@@ -83,8 +96,8 @@ L'argument `-w` accepte **n'importe quel chemin** de fichier de mots de passe. P
 ```
 main.py            # point d'entrée (CLI, gestion des erreurs)
 cli/               # parsing des arguments
-core/              # moteur générique + dispatch des protocoles
+core/              # moteur générique + dispatch des protocoles + barre de progression
 protocoles/        # un module par protocole (http, http_form, ssh, ftp)
-wordlist/          # lecture des dictionnaires + dictionnaires
-docker/            # cibles de test (http-form, ssh, ftp)
+wordlist/          # lecture des dictionnaires (read_passwords, count_passwords) + dictionnaires
+docker/            # cibles de test (http-basic, http-form, ssh, ftp) + build-all.sh + credentials.env
 ```
